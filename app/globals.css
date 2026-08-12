@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-eng-blue: #2f80ed;
+  --color-eng-green: #12b886;
+  --color-eng-amber: #d99a00;
+  --color-eng-red: #d64545;
+  --color-eng-rule: #a61b1b;
+  
+  --color-bg-light: #fafaf8;
+  --color-bg-dark: #020617;
+  --color-text-light: #172033;
+  --color-text-dark: #f5f7fa;
+  --color-border-light: #e4e7ec;
+  --color-border-dark: #1e2a40;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #111a2d;
+  
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "Fira Code", monospace;
+  --font-geist: var(--font-geist), system-ui, sans-serif;
+  --font-georgia: var(--font-georgia), Georgia, serif;
+}
+
+body {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+  border-top: 2px solid var(--color-eng-rule);
+}
+
+.dark body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+.math-display {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+}
+
+@layer utilities {
+  .electron-dot {
+    animation: electron-travel 3s linear infinite;
+  }
+}
+
+@keyframes electron-travel {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
