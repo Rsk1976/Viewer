@@ -12,6 +12,7 @@ import { SDKSection } from '../components/SDKSection';
 import { SimulationSection } from '../components/SimulationSection';
 import { ElectronFunnelPill } from '../components/ElectronFunnelPill';
 import { EngineeringVerdict } from '../components/EngineeringVerdict';
+import { MasterArchitecturePipeline } from '../components/MasterArchitecturePipeline';
 
 export default function Home() {
   return (
@@ -41,25 +42,28 @@ export default function Home() {
           </div>
 
           {/* Center & Right Columns: Derivation & Evidence */}
-          <div className="col-start-2 col-end-4 flex flex-col gap-y-16 relative">
+          <div className="col-start-2 col-end-4 flex flex-col gap-y-8 relative">
+            <MasterArchitecturePipeline />
             <L6ToL5Handoff />
             
             <L5OrchestratorView />
             <ConstantsMap />
             <MassConvergence />
             
-            <ElectronFunnelPill label="PHYSICS_IR_TO_BOM_MARSHAL" />
-            
             <MotorPhysicsSection />
             <BatteryWaterfall />
             <ControllerAndThermal />
             <VehicleDynamicsMatrix />
             
-            <ElectronFunnelPill label="L4_FILTERING_MARSHAL" />
+            <div className="text-xl font-sans leading-relaxed text-text-light/90 dark:text-text-dark/90 py-8 border-l-4 border-eng-blue/50 pl-6 my-4">
+              <strong className="text-eng-blue">Engineering Hand-off:</strong> With the theoretical physics derived, we now filter the component catalog to select the actual BOM (Bill of Materials) parts that satisfy these L5 constraints.
+            </div>
             
             <ComponentSection />
             
-            <ElectronFunnelPill label="SDK_HANDOFF_MARSHAL" />
+            <div className="text-xl font-sans leading-relaxed text-text-light/90 dark:text-text-dark/90 py-8 border-l-4 border-eng-blue/50 pl-6 my-4">
+              <strong className="text-eng-blue">Validation Phase:</strong> The selected physical components are then injected into our 1D simulation SDKs to dynamically verify that the static physics assumptions hold true across complex drive cycles.
+            </div>
             
             <SDKSection />
             <SimulationSection />

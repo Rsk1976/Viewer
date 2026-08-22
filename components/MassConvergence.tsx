@@ -19,6 +19,54 @@ export const MassConvergence = () => {
 
   return (
     <section className="relative font-mono" id="mass-convergence">
+      
+      {/* VISUAL EXPLANATION */}
+      <div className="col-start-1 col-end-3 mb-12 relative font-sans">
+        
+        <div className="text-xl lg:text-2xl text-eng-blue font-bold tracking-widest uppercase mb-6 flex items-center gap-4">
+          <div className="w-3 h-3 rounded-full bg-eng-blue shadow-[0_0_10px_#2f80ed]"></div>
+          The Chicken-and-Egg Problem
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Card 1: The Problem */}
+          <div className="bg-[#0a0f1c] border border-border-light/20 dark:border-border-dark/20 p-6 flex flex-col gap-4 opacity-80 hover:opacity-100 transition-opacity">
+            <div className="text-3xl">🐔</div>
+            <div className="font-bold text-lg text-text-light dark:text-text-dark">The Paradox</div>
+            <p className="text-sm text-text-light/70 dark:text-text-dark/70 leading-relaxed">
+              To figure out motor size, you <strong>must know vehicle weight</strong>. But you can't know the weight until you've <strong>picked a motor</strong>!
+            </p>
+          </div>
+
+          {/* Card 2: The Guess */}
+          <div className="bg-[#0a0f1c] border border-eng-blue/30 p-6 flex flex-col gap-4 shadow-[0_0_20px_rgba(47,128,237,0.1)]">
+            <div className="text-3xl">⚖️</div>
+            <div className="font-bold text-lg text-eng-blue">1. The Guess</div>
+            <p className="text-sm text-text-light/80 dark:text-text-dark/80 leading-relaxed">
+              Start with fixed knowns (Chassis 84kg + Rider 75kg + Payload 10kg = 169kg). Add a completely arbitrary guess for the powertrain (35kg). <strong>Total = 204kg</strong>.
+            </p>
+          </div>
+
+          {/* Card 3: The Check */}
+          <div className="bg-[#0a0f1c] border border-eng-rule/30 p-6 flex flex-col gap-4 shadow-[0_0_20px_rgba(235,87,87,0.1)]">
+            <div className="text-3xl">⚙️</div>
+            <div className="font-bold text-lg text-eng-rule">2. The Reality Check</div>
+            <p className="text-sm text-text-light/80 dark:text-text-dark/80 leading-relaxed">
+              Engine calculates physics for 204kg. Turns out, it only needs an <strong>18.95kg</strong> powertrain! Our initial guess was <strong>16kg too heavy</strong>.
+            </p>
+          </div>
+
+          {/* Card 4: The Loop */}
+          <div className="bg-[#0a0f1c] border border-eng-green/30 p-6 flex flex-col gap-4 shadow-[0_0_20px_rgba(39,174,96,0.1)]">
+            <div className="text-3xl">🔄</div>
+            <div className="font-bold text-lg text-eng-green">3. Convergence</div>
+            <p className="text-sm text-text-light/80 dark:text-text-dark/80 leading-relaxed">
+              Feed the new, lighter weight back in. Engine calculates smaller motor, making it even lighter. Loops until math stabilizes. <strong>Final = 152.95kg</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="w-full grid grid-cols-[minmax(0,760px)_minmax(0,300px)] gap-x-12 relative z-10 pt-8">
         
         {/* CENTER COLUMN: Execution Graph */}
@@ -38,87 +86,106 @@ export const MassConvergence = () => {
                     <polygon points="0 0, 6 3, 0 6" fill="rgba(47,128,237,0.4)" />
                   </marker>
                 </defs>
-                <path id="returnPath" d="M 40% 85% Q 15% 85% 15% 50% Q 15% 15% 45% 15%" fill="none" stroke="rgba(47,128,237,0.2)" strokeWidth="1" strokeDasharray="4 4" markerEnd="url(#arrowhead)" />
-                <text className="text-[9px] fill-eng-blue/60 tracking-widest uppercase font-mono" dy="-5">
+                <path id="returnPath" d="M 40% 85% Q 5% 85% 5% 50% Q 5% 15% 45% 15%" fill="none" stroke="rgba(47,128,237,0.2)" strokeWidth="1" strokeDasharray="4 4" markerEnd="url(#arrowhead)" />
+                <text className="text-[14px] fill-eng-blue/80 tracking-widest uppercase font-mono font-bold" dy="-10">
                   <textPath href="#returnPath" startOffset="30%">
-                    Update M₀ and Recalculate
+                    NEW WEIGHT FAILS CHECK → LOOP AGAIN
                   </textPath>
                 </text>
-                <circle r="3" fill="#38bdf8" filter="drop-shadow(0 0 4px #38bdf8)">
-                  <animateMotion dur="3s" repeatCount="indefinite" path="M 40% 85% Q 15% 85% 15% 50% Q 15% 15% 45% 15%" />
+                <circle r="5" fill="#38bdf8" filter="drop-shadow(0 0 8px #38bdf8)">
+                  <animateMotion dur="3s" repeatCount="indefinite" path="M 40% 85% Q 5% 85% 5% 50% Q 5% 15% 45% 15%" />
                 </circle>
               </svg>
             </div>
             
-            <div className="flex flex-col items-center w-full max-w-sm relative z-10">
+            <div className="flex flex-col items-center w-full max-w-2xl relative z-10 pt-4">
               
-              <div className="text-xl font-bold font-sans tracking-tight bg-[#0a0f1c] px-4 py-1">M₀</div>
-              <div className="text-[10px] text-text-light/50 dark:text-text-dark/50 tracking-widest uppercase mb-4 bg-[#0a0f1c] px-2">Initial Vehicle Mass Estimate</div>
-              
-              <div className="h-6 w-px bg-eng-blue/30 mb-4 relative">
-                <div className="absolute inset-0 bg-eng-blue/50 w-[2px] -ml-[0.5px] blur-[2px]"></div>
+              <div className="grid grid-cols-[1fr_auto_1fr] gap-6 w-full items-center relative z-10">
+                {/* Annotation moved to left */}
+                <div className="flex justify-end">
+                  <div className="max-w-[240px] text-base lg:text-lg text-text-light/90 dark:text-text-dark/90 italic border-r-2 border-eng-blue/50 pr-5 py-2 leading-relaxed text-right font-sans">
+                    We can't size the motor without knowing the vehicle's weight. But we don't know the weight until we size the motor! We must start with an arbitrary guess.
+                  </div>
+                </div>
+                {/* Center Box */}
+                <div className="flex flex-col items-center">
+                  <div className="text-3xl lg:text-4xl font-bold font-sans tracking-tight bg-[#0a0f1c] px-8 py-3 border border-eng-blue/30 text-white shadow-[0_0_20px_rgba(47,128,237,0.2)]">Step 1: The Guess</div>
+                  <div className="text-base text-eng-blue tracking-widest uppercase mt-3 bg-[#0a0f1c] px-3 font-bold">Assume an Initial Total Weight</div>
+                </div>
+                {/* Right balancer */}
+                <div />
               </div>
               
-              <div className={`w-full text-center border px-8 py-5 mb-2 transition-all duration-500 shadow-md ${
-                currentIteration > 0 && currentIteration <= data.iterations.length 
-                  ? 'border-eng-blue bg-[#0a0f1c] text-eng-blue shadow-[0_0_20px_rgba(47,128,237,0.3)] border-l-4 border-l-eng-blue scale-105' 
-                  : 'border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-text-light dark:text-text-dark scale-100'
-              }`}>
-                <div className="font-bold tracking-widest text-sm uppercase mb-1">Motor Sizing</div>
-                <div className={`text-[10px] uppercase tracking-wide ${currentIteration > 0 && currentIteration <= data.iterations.length ? 'text-eng-blue/70' : 'text-text-light/40 dark:text-text-dark/40'}`}>Calculate Motor Mass</div>
+              <div className="h-16 w-px bg-eng-blue/50 my-2 relative">
+                <div className="absolute inset-0 bg-eng-blue w-[2px] -ml-[0.5px] blur-[2px]"></div>
               </div>
               
-              <div className="h-6 w-px bg-eng-blue/30 mb-4 relative">
-                <div className="absolute inset-0 bg-eng-blue/50 w-[2px] -ml-[0.5px] blur-[2px]"></div>
-              </div>
-              
-              <div className={`w-full text-center border px-8 py-5 mb-2 transition-all duration-500 shadow-md ${
-                currentIteration > 0 && currentIteration <= data.iterations.length 
-                  ? 'border-eng-blue bg-[#0a0f1c] text-eng-blue shadow-[0_0_20px_rgba(47,128,237,0.3)] border-l-4 border-l-eng-blue scale-105' 
-                  : 'border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-text-light dark:text-text-dark scale-100'
-              }`}>
-                <div className="font-bold tracking-widest text-sm uppercase mb-1">Battery Sizing</div>
-                <div className={`text-[10px] uppercase tracking-wide ${currentIteration > 0 && currentIteration <= data.iterations.length ? 'text-eng-blue/70' : 'text-text-light/40 dark:text-text-dark/40'}`}>Calculate Battery Mass</div>
+              <div className="grid grid-cols-[1fr_auto_1fr] gap-6 w-full items-center relative z-10">
+                {/* Annotation moved to left */}
+                <div className="flex justify-end">
+                  <div className="max-w-[240px] text-base lg:text-lg text-text-light/90 dark:text-text-dark/90 italic border-r-2 border-eng-blue/50 pr-5 py-2 leading-relaxed text-right font-sans">
+                    The Physics Engine calculates exactly how much motor and battery are required to move that assumed weight.
+                  </div>
+                </div>
+                {/* Center Box */}
+                <div className={`w-[380px] text-center border px-10 py-8 transition-all duration-500 shadow-lg ${
+                  currentIteration > 0 && currentIteration <= data.iterations.length 
+                    ? 'border-eng-blue bg-[#0a0f1c] text-white shadow-[0_0_40px_rgba(47,128,237,0.3)] border-l-4 border-l-eng-blue scale-105' 
+                    : 'border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-text-light dark:text-text-dark scale-100'
+                }`}>
+                  <div className="font-bold tracking-widest text-2xl lg:text-3xl uppercase mb-3">Calculate Powertrain</div>
+                  <div className={`text-base uppercase tracking-wide ${currentIteration > 0 && currentIteration <= data.iterations.length ? 'text-eng-blue' : 'text-text-light/50 dark:text-text-dark/50'}`}>Size Motor & Battery for guessed weight</div>
+                </div>
+                {/* Right balancer */}
+                <div />
               </div>
 
-              <div className="h-6 w-px bg-eng-blue/30 mb-4 relative mt-2">
-                <div className="absolute inset-0 bg-eng-blue/50 w-[2px] -ml-[0.5px] blur-[2px]"></div>
+              <div className="h-16 w-px bg-eng-blue/50 my-2 relative">
+                <div className="absolute inset-0 bg-eng-blue w-[2px] -ml-[0.5px] blur-[2px]"></div>
               </div>
 
-              <div className="text-xl font-bold font-sans tracking-tight bg-[#0a0f1c] px-4 py-1">M₁</div>
-              <div className="text-[10px] text-text-light/50 dark:text-text-dark/50 tracking-widest uppercase mb-4 bg-[#0a0f1c] px-2">Calculated Vehicle Mass</div>
-
-              <div className="h-6 w-px bg-eng-blue/30 mb-4 relative">
-                <div className="absolute inset-0 bg-eng-blue/50 w-[2px] -ml-[0.5px] blur-[2px]"></div>
+              <div className="grid grid-cols-[1fr_auto_1fr] gap-6 w-full items-center relative z-10">
+                {/* Annotation moved to left */}
+                <div className="flex justify-end">
+                  <div className="max-w-[240px] text-base lg:text-lg text-text-light/90 dark:text-text-dark/90 italic border-r-2 border-eng-blue/50 pr-5 py-2 leading-relaxed text-right font-sans">
+                    We add the newly calculated powertrain weight to the chassis. Does it match our original guess?
+                  </div>
+                </div>
+                {/* Center Box */}
+                <div className="flex flex-col items-center">
+                  <div className="text-3xl lg:text-4xl font-bold font-sans tracking-tight bg-[#0a0f1c] px-8 py-3 border border-eng-blue/30 text-white shadow-[0_0_20px_rgba(47,128,237,0.2)]">Step 3: The Check</div>
+                  <div className="text-base text-eng-blue tracking-widest uppercase mt-3 bg-[#0a0f1c] px-3 font-bold">Sum Up Actual Weights</div>
+                </div>
+                {/* Right balancer */}
+                <div />
               </div>
 
-              <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark px-6 py-2 mb-2">
-                <div className="text-[11px] tracking-widest text-text-light/50 dark:text-text-dark/50 uppercase mb-1 text-center font-bold">Convergence Test</div>
-                <div className={`text-base tracking-widest font-bold transition-colors duration-300 ${
-                  currentIteration === data.iterations.length ? 'text-eng-green' : 'text-text-light/80 dark:text-text-dark/80'
-                }`}>| M₁ - M₀ | &lt; 0.5 kg</div>
+              <div className="h-16 w-px bg-eng-blue/50 my-2 relative">
+                <div className="absolute inset-0 bg-eng-blue w-[2px] -ml-[0.5px] blur-[2px]"></div>
+              </div>
+
+              <div className="bg-[#0a0f1c] border border-eng-blue/50 px-10 py-6 z-10 shadow-lg relative">
+                <div className="text-sm tracking-widest text-eng-blue uppercase mb-3 text-center font-bold">Convergence Decision</div>
+                <div className={`text-2xl tracking-widest font-bold transition-colors duration-300 text-center ${
+                  currentIteration === data.iterations.length ? 'text-eng-green' : 'text-white'
+                }`}>Is difference &lt; 0.5 kg?</div>
               </div>
               
               {/* Branch */}
-              <div className="flex w-full justify-between text-xs font-bold mt-4">
+              <div className="flex w-full max-w-md justify-between text-base font-bold mt-4 relative z-10">
                 <div className="flex flex-col items-center w-1/2">
-                  <div className={`w-px h-12 transform -rotate-[30deg] origin-top mb-12 relative -left-3 transition-colors duration-300 ${currentIteration > 0 && currentIteration < data.iterations.length ? 'bg-eng-blue shadow-[0_0_8px_#2f80ed]' : 'bg-border-light dark:bg-border-dark'}`}></div>
-                  <div className={`transition-colors duration-300 ${currentIteration > 0 && currentIteration < data.iterations.length ? 'text-eng-blue' : ''}`}>Fail ( &gt; 0.5 kg )</div>
+                  <div className={`w-1 h-20 transform -rotate-[30deg] origin-top mb-16 relative -left-5 transition-colors duration-300 ${currentIteration > 0 && currentIteration < data.iterations.length ? 'bg-eng-blue shadow-[0_0_20px_#2f80ed]' : 'bg-border-light/50 dark:bg-border-dark/50'}`}></div>
+                  <div className={`text-lg bg-[#0a0f1c] px-6 py-3 border transition-colors duration-300 ${currentIteration > 0 && currentIteration < data.iterations.length ? 'text-eng-blue border-eng-blue shadow-[0_0_20px_rgba(47,128,237,0.3)]' : 'border-border-light/20 dark:border-border-dark/20 text-text-light/40 dark:text-text-dark/40'}`}>No (Loop Again)</div>
                 </div>
                 
                 <div className="flex flex-col items-center w-1/2">
-                  <div className={`w-px h-12 transform rotate-[30deg] origin-top mb-12 relative left-3 transition-colors duration-300 ${currentIteration === data.iterations.length ? 'bg-eng-green shadow-[0_0_8px_#27ae60]' : 'bg-border-light dark:bg-border-dark'}`}></div>
-                  <div className={`transition-colors duration-300 ${currentIteration === data.iterations.length ? 'text-eng-green' : ''}`}>Pass ( &lt; 0.5 kg )</div>
-                  <div className={`h-8 w-px my-2 transition-colors duration-300 ${currentIteration === data.iterations.length ? 'bg-eng-green shadow-[0_0_8px_#27ae60]' : 'bg-border-light dark:bg-border-dark'}`}></div>
+                  <div className={`w-1 h-20 transform rotate-[30deg] origin-top mb-16 relative left-5 transition-colors duration-300 ${currentIteration === data.iterations.length ? 'bg-eng-green shadow-[0_0_20px_#27ae60]' : 'bg-border-light/50 dark:bg-border-dark/50'}`}></div>
+                  <div className={`text-lg bg-[#0a0f1c] px-6 py-3 border transition-colors duration-300 ${currentIteration === data.iterations.length ? 'text-eng-green border-eng-green shadow-[0_0_20px_rgba(39,174,96,0.3)]' : 'border-border-light/20 dark:border-border-dark/20 text-text-light/40 dark:text-text-dark/40'}`}>Yes (Converged)</div>
                   
-                  {currentIteration === data.iterations.length ? (
-                    <div className="text-eng-green bg-eng-green/10 border border-eng-green/30 px-5 py-2 flex items-center gap-2 tracking-widest shadow-[0_0_15px_rgba(39,174,96,0.2)] animate-in fade-in zoom-in duration-300">
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                      CONVERGED
-                    </div>
-                  ) : (
-                    <div className="border border-border-light/30 dark:border-border-dark/30 px-5 py-2 text-text-light/30 dark:text-text-dark/30 tracking-widest">
-                      PENDING
+                  {currentIteration === data.iterations.length && (
+                    <div className="absolute top-[220px] text-eng-green bg-eng-green/10 border border-eng-green/50 px-8 py-4 flex items-center gap-4 tracking-widest shadow-[0_0_30px_rgba(39,174,96,0.3)] animate-in fade-in zoom-in duration-300 text-xl font-bold">
+                      <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                      WEIGHT FINALIZED
                     </div>
                   )}
                 </div>
@@ -201,34 +268,72 @@ export const MassConvergence = () => {
         {/* RIGHT COLUMN: Evidence */}
         <div className="col-start-2 col-end-3 min-w-0 flex flex-col gap-8 justify-start pt-32 relative">
            <div className="absolute -left-12 top-[152px] w-12 h-px border-t border-dashed border-eng-blue/50"></div>
-           <div className="border border-border-light dark:border-border-dark bg-[#0a0f1c] p-6 text-xs relative shadow-md">
+           <div className="border border-border-light dark:border-border-dark bg-[#0a0f1c] p-6 text-sm relative shadow-md">
              
-             <div className="text-[10px] font-bold text-eng-blue tracking-widest uppercase mb-4 flex items-center gap-2 border-b border-border-light/20 dark:border-border-dark/20 pb-2">
-               <div className="w-1.5 h-1.5 bg-eng-blue rounded-full animate-pulse"></div>
+             <div className="text-sm lg:text-base font-bold text-eng-blue tracking-widest uppercase mb-6 flex items-center gap-3 border-b border-border-light/20 dark:border-border-dark/20 pb-3">
+               <div className="w-2 h-2 bg-eng-blue rounded-full animate-pulse"></div>
                CONVERGENCE POLICY
              </div>
              
-             <div className="space-y-4">
-               <div className="flex flex-col gap-1">
-                 <span className="text-text-light/40 dark:text-text-dark/40 text-[10px] tracking-widest uppercase">EVIDENCE</span>
-                 <span className="font-mono bg-surface-light dark:bg-surface-dark px-2 py-1 self-start border border-border-light dark:border-border-dark text-text-light/80 dark:text-text-dark/80">_ in range(10)</span>
+             <div className="space-y-6">
+               <div className="flex flex-col gap-2">
+                 <span className="text-text-light/50 dark:text-text-dark/50 text-xs lg:text-sm tracking-widest uppercase font-bold">EVIDENCE</span>
+                 <span className="font-mono bg-surface-light dark:bg-surface-dark px-3 py-1.5 self-start border border-border-light dark:border-border-dark text-text-light/90 dark:text-text-dark/90 text-sm lg:text-base">_ in range(10)</span>
                </div>
-               <div className="flex flex-col gap-1">
-                 <span className="text-text-light/40 dark:text-text-dark/40 text-[10px] tracking-widest uppercase">CRITERION</span>
-                 <span className="font-mono bg-surface-light dark:bg-surface-dark px-2 py-1 self-start border border-border-light dark:border-border-dark text-text-light/80 dark:text-text-dark/80">Δm &lt; 0.5 kg</span>
+               <div className="flex flex-col gap-2">
+                 <span className="text-text-light/50 dark:text-text-dark/50 text-xs lg:text-sm tracking-widest uppercase font-bold">CRITERION</span>
+                 <span className="font-mono bg-surface-light dark:bg-surface-dark px-3 py-1.5 self-start border border-border-light dark:border-border-dark text-text-light/90 dark:text-text-dark/90 text-sm lg:text-base">Δm &lt; 0.5 kg</span>
                </div>
-               <div className="flex flex-col gap-1 pt-3 border-t border-border-light/30 dark:border-border-dark/30">
-                 <span className="text-text-light/40 dark:text-text-dark/40 text-[10px] tracking-widest uppercase">SOURCE</span>
-                 <span className="text-eng-blue font-bold font-mono">engine.py</span>
+               <div className="flex flex-col gap-2 pt-4 border-t border-border-light/30 dark:border-border-dark/30">
+                 <span className="text-text-light/50 dark:text-text-dark/50 text-xs lg:text-sm tracking-widest uppercase font-bold">SOURCE</span>
+                 <span className="text-eng-blue font-bold font-mono text-sm lg:text-base">engine.py</span>
                </div>
-               <div className="flex flex-col gap-1">
-                 <span className="text-text-light/40 dark:text-text-dark/40 text-[10px] tracking-widest uppercase">STATUS</span>
-                 <span className="text-eng-green font-bold tracking-wider flex items-center gap-1 bg-eng-green/10 self-start px-2 py-0.5 border border-eng-green/20">
-                   <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+               <div className="flex flex-col gap-2">
+                 <span className="text-text-light/50 dark:text-text-dark/50 text-xs lg:text-sm tracking-widest uppercase font-bold">STATUS</span>
+                 <span className="text-eng-green font-bold tracking-wider flex items-center gap-2 bg-eng-green/10 self-start px-3 py-1 border border-eng-green/20 text-sm lg:text-base">
+                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                    VERIFIED
                  </span>
                </div>
              </div>
+           </div>
+
+           {/* Explanation Box - Redesigned as a Visual Waterfall Breakdown */}
+           <div className="border border-border-light dark:border-border-dark bg-[#0a0f1c] p-6 text-sm relative shadow-md mt-8">
+             <div className="text-sm lg:text-base font-bold text-eng-blue tracking-widest uppercase mb-6 flex items-center gap-3 border-b border-border-light/20 dark:border-border-dark/20 pb-3">
+               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+               CONVERGENCE TRACE
+             </div>
+             
+             <div className="flex flex-col gap-4 font-mono text-xs lg:text-sm tracking-wider uppercase mt-6">
+                <div className="flex justify-between items-center text-text-light dark:text-text-dark">
+                  <span>Fixed Base Mass</span>
+                  <span className="font-bold text-sm lg:text-base">169.00 kg</span>
+                </div>
+                <div className="flex justify-between items-center text-eng-blue">
+                  <span>+ Powertrain Guess</span>
+                  <span className="font-bold text-sm lg:text-base">+ 35.00 kg</span>
+                </div>
+                <div className="flex justify-between items-center text-white border-t border-border-light/20 pt-3 mt-1">
+                  <span>= Initial Gross Weight</span>
+                  <span className="font-bold text-sm lg:text-base">204.00 kg</span>
+                </div>
+                
+                <div className="flex justify-between items-center text-eng-green mt-6">
+                  <span>Actual Req. Powertrain</span>
+                  <span className="font-bold text-sm lg:text-base">18.95 kg</span>
+                </div>
+                <div className="flex justify-between items-center text-eng-rule">
+                  <span>- Powertrain Overshoot</span>
+                  <span className="font-bold text-sm lg:text-base">- 16.05 kg</span>
+                </div>
+                
+                <div className="flex justify-between items-center bg-eng-green/10 text-eng-green p-4 border border-eng-green/30 mt-4 font-bold text-base lg:text-lg">
+                  <span>FINAL CONVERGED MASS</span>
+                  <span>152.95 kg</span>
+                </div>
+             </div>
+             
            </div>
         </div>
 

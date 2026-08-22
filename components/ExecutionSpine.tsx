@@ -6,7 +6,7 @@ export const ExecutionSpine = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['intent', 'l5-physics', 'components', 'sdk-platform'];
+      const sections = ['intent', 'l5-orchestrator', 'components', 'sdk-platform'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -30,24 +30,19 @@ export const ExecutionSpine = () => {
       details: ['Vehicle → L2 Cargo', 'Range → 50 km', 'Payload → 50 kg']
     },
     { 
-      id: 'l5-physics', 
+      id: 'l5-orchestrator', 
       label: 'L5 PHYSICS',
       details: ['Energy & Power', 'Vehicle Dynamics', 'Thermal Envelope']
     },
     { 
       id: 'components', 
-      label: 'L4 COMPONENTS',
-      details: ['Motor Constraints', 'Battery Constraints']
-    },
-    { 
-      id: 'permutation', 
-      label: 'L3B PERMUTATION',
+      label: 'L4/L3 COMPONENTS & PERMUTATION',
       details: ['Candidate Filtering', 'Scoring & Selection']
     },
     { 
       id: 'sdk-platform', 
       label: 'L2 SIMULATION',
-      details: ['Dynamic V&V']
+      details: ['Dynamic V&V', 'SDK Handoff']
     }
   ];
 

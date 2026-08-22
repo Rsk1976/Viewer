@@ -26,7 +26,7 @@ export type EngineeringOperation = {
     numeric: ValidationResult;
     source: ValidationResult;
   };
-  status: "ACTUAL" | "DERIVED" | "LOOKUP" | "INPUT" | "UNVERIFIED" | "TRACEABILITY_GAP" | "NOT_RECORDED";
+  status: "ACTUAL" | "DERIVED" | "LOOKUP" | "INPUT" | "UNVERIFIED" | "TRACEABILITY_GAP" | "NOT_RECORDED" | "NOT_USED";
   isBranch?: boolean;
   branchDecision?: "TRIGGERED" | "NOT TRIGGERED";
   branchReason?: string;
@@ -78,6 +78,56 @@ export const ForensicFormulaCard = ({ op, index }: { op: EngineeringOperation, i
     );
   }
 
+  if (op.status === "NOT_USED") {
+    return (
+      <div className="col-start-1 col-end-3 grid grid-cols-subgrid relative group w-full mb-12 opacity-60 hover:opacity-100 transition-opacity">
+        <div className="col-start-1 col-end-2 relative">
+          <div className="absolute -top-16 left-1/2 w-px h-16 bg-border-light/30 dark:bg-border-dark/30 z-[-1]"></div>
+          <div className="absolute -bottom-16 left-1/2 w-px h-16 bg-border-light/30 dark:bg-border-dark/30 z-[-1]">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-3 h-3 border-b-2 border-r-2 border-border-light/40 dark:border-border-dark/40 transform rotate-45"></div>
+          </div>
+        </div>
+
+        <div className="col-start-1 col-end-2 w-full font-mono text-sm lg:text-base flex flex-col relative border border-border-light/50 dark:border-border-dark/50 bg-[#0a0f1c]/50 p-6">
+          <div className="flex justify-between items-center mb-6">
+            <div className="font-bold text-text-light/70 dark:text-text-dark/70 tracking-widest uppercase text-xl lg:text-2xl line-through">{formattedTitle}</div>
+            <div className="bg-transparent border border-text-light/30 dark:border-text-dark/30 border-dashed px-3 py-1.5 text-[11px] lg:text-xs tracking-widest font-bold">BYPASSED</div>
+          </div>
+
+          {op.formula && (
+            <div className="mb-6">
+              <div className="text-[11px] lg:text-xs text-text-light/40 dark:text-text-dark/40 tracking-widest uppercase mb-2 font-bold">Available Formula</div>
+              <div className="bg-surface-light/50 dark:bg-surface-dark/50 border border-border-light/20 dark:border-border-dark/20 p-4 text-xl lg:text-2xl overflow-x-auto text-text-light/50 dark:text-text-dark/50 grayscale" dangerouslySetInnerHTML={renderMath(op.formula, true)} />
+            </div>
+          )}
+
+          <div className="flex flex-col gap-1 border-t border-border-light/20 dark:border-border-dark/20 pt-4">
+            <span className="text-text-light/40 dark:text-text-dark/40 text-[11px] lg:text-xs tracking-widest uppercase">REASON FOR OMISSION</span>
+            <span className="text-text-light/70 dark:text-text-dark/70 italic text-sm">{op.whyTriggered}</span>
+          </div>
+        </div>
+
+        <div className="col-start-2 col-end-3 flex flex-col font-mono text-sm lg:text-base opacity-70">
+          <div className="px-4 py-2 text-xs lg:text-sm font-bold tracking-widest border mb-4 self-start border-border-light/50 text-text-light/50 bg-surface-light/30">
+            NOT_USED
+          </div>
+          <div className="border border-border-light/30 dark:border-border-dark/30 bg-[#0a0f1c]/30 flex flex-col">
+             <div className="p-4">
+               <div className="text-text-light/50 dark:text-text-dark/50 font-mono text-sm lg:text-base bg-surface-light/30 dark:bg-surface-dark/30 px-3 py-2 border border-border-light/30 dark:border-border-dark/30 truncate">
+                 {op.sourceFile}
+               </div>
+               {op.function && (
+                 <div className="text-text-light/40 dark:text-text-dark/40 font-mono text-xs lg:text-sm mt-2 truncate">
+                   ↳ {op.function}
+                 </div>
+               )}
+             </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="col-start-1 col-end-3 grid grid-cols-subgrid relative group w-full mb-12">
       
@@ -89,11 +139,21 @@ export const ForensicFormulaCard = ({ op, index }: { op: EngineeringOperation, i
         </div>
       </div>
 
+      {/* NARRATIVE TEXT (Moved from Evidence Sidebar) */}
+      {op.whyTriggered && (
+        <div className="col-start-1 col-end-3 mb-6 relative">
+          <div className="absolute -left-[43px] top-2 w-3 h-3 rounded-full bg-eng-blue shadow-[0_0_10px_#2f80ed]"></div>
+          <p className="text-lg lg:text-xl font-sans text-text-light/90 dark:text-text-dark/90 leading-relaxed border-l-2 border-eng-blue/50 pl-6 py-1">
+            {op.whyTriggered} Therefore, we calculate the <strong className="text-eng-blue font-bold">{op.name.toLowerCase()}</strong>:
+          </p>
+        </div>
+      )}
+
       {/* LEFT COLUMN: Derivation */}
-      <div className="col-start-1 col-end-2 border border-eng-blue/30 bg-[#0a0f1c] shadow-[0_0_20px_rgba(47,128,237,0.1)] w-full font-mono text-sm lg:text-base flex flex-col relative group-hover:border-eng-blue/60 transition-colors">
+      <div className="col-start-1 col-end-2 w-full font-mono text-sm lg:text-base flex flex-col relative">
         
-        {/* Header */}
-        <div className="bg-eng-blue/10 border-b border-eng-blue/30 px-6 py-4 flex justify-between items-center">
+        {/* Header - simplified for document feel */}
+        <div className="px-6 py-2 flex justify-between items-center">
           <div className="font-bold text-eng-blue tracking-widest uppercase text-xl lg:text-2xl">{formattedTitle}</div>
         </div>
 
@@ -176,14 +236,7 @@ export const ForensicFormulaCard = ({ op, index }: { op: EngineeringOperation, i
               </div>
             )}
 
-            {op.whyTriggered && (
-              <div>
-                <div className="text-[11px] lg:text-xs text-text-light/50 dark:text-text-dark/50 tracking-widest uppercase mb-1 font-bold">Why Run?</div>
-                <div className="text-xs lg:text-sm text-text-light/70 dark:text-text-dark/70 italic leading-relaxed">
-                  {op.whyTriggered}
-                </div>
-              </div>
-            )}
+
 
             {op.validation && (
               <div className="border-t border-border-light/20 dark:border-border-dark/20 pt-4">

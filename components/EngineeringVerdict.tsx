@@ -7,7 +7,7 @@ export const EngineeringVerdict = () => {
       <div className="w-full grid grid-cols-[minmax(0,760px)_minmax(0,300px)] gap-x-12 relative z-10 pt-8">
         
         {/* CENTER COLUMN: Verdict Banner */}
-        <div className="col-start-1 col-end-2 min-w-0 flex flex-col items-center border-r border-border-light dark:border-border-dark pr-0 relative pb-32">
+        <div className="col-start-1 col-end-2 min-w-0 flex flex-col items-start border-r border-border-light dark:border-border-dark pr-8 relative pb-32">
           
           <div className="text-eng-green font-bold tracking-[0.5em] uppercase text-xl border-t-2 border-b-2 border-eng-green/50 py-4 w-full text-center mb-16 bg-eng-green/5 shadow-[0_0_30px_rgba(39,174,96,0.1)] flex items-center justify-center gap-4">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -70,9 +70,38 @@ export const EngineeringVerdict = () => {
               CERTIFICATION AUTHORITY
             </div>
             
-            <div className="space-y-4 font-sans text-sm lg:text-base leading-relaxed text-text-light/70 dark:text-text-dark/70 border-b border-border-light/30 dark:border-border-dark/30 pb-6">
-              <p>The ATMA CP-01 Execution Gate has certified this pipeline output.</p>
-              <p>All L5 mathematical derivations map strictly to corresponding L4 hardware permutations and L2 verifications without unhandled boundary violations.</p>
+            <div className="space-y-4 font-sans text-sm lg:text-base leading-relaxed text-text-light/70 dark:text-text-dark/70 border-b border-border-light/30 dark:border-border-dark/30 pb-8">
+              {/* Trust Chain Visual Replacing Paragraphs */}
+              <div className="flex flex-col items-center justify-center gap-2 mt-4 bg-[#0a0f1c] p-6 border border-eng-green/20 rounded shadow-inner">
+                <div className="flex items-center gap-3 w-full max-w-sm text-sm">
+                  <div className="bg-eng-blue/10 text-eng-blue px-3 py-1 rounded border border-eng-blue/30 font-bold w-1/3 text-center">L6 Intent</div>
+                  <div className="text-eng-green/50"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg></div>
+                  <div className="text-gray-400 font-mono text-xs w-2/3">Unbreakable Math</div>
+                </div>
+                
+                <div className="h-4 border-l border-eng-green/30"></div>
+                
+                <div className="flex items-center gap-3 w-full max-w-sm text-sm">
+                  <div className="bg-eng-blue/10 text-eng-blue px-3 py-1 rounded border border-eng-blue/30 font-bold w-1/3 text-center">L5 Physics</div>
+                  <div className="text-eng-green/50"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg></div>
+                  <div className="text-gray-400 font-mono text-xs w-2/3">Deterministic Graph</div>
+                </div>
+                
+                <div className="h-4 border-l border-eng-green/30"></div>
+                
+                <div className="flex items-center gap-3 w-full max-w-sm text-sm">
+                  <div className="bg-eng-blue/10 text-eng-blue px-3 py-1 rounded border border-eng-blue/30 font-bold w-1/3 text-center">L4 BOM</div>
+                  <div className="text-eng-green/50"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg></div>
+                  <div className="text-gray-400 font-mono text-xs w-2/3">Dynamic Orchestration</div>
+                </div>
+                
+                <div className="h-4 border-l border-eng-green/30"></div>
+                
+                <div className="flex items-center gap-3 w-full max-w-sm text-sm">
+                  <div className="bg-eng-green/10 text-eng-green px-3 py-1 rounded border border-eng-green/50 font-bold w-1/3 text-center shadow-[0_0_10px_rgba(39,174,96,0.2)]">L2 Verified</div>
+                  <div className="text-eng-green font-bold px-2 py-0.5 border border-eng-green/30 text-[10px] tracking-widest bg-eng-green/5 ml-auto rounded">100% REPRODUCIBLE</div>
+                </div>
+              </div>
             </div>
 
             <div className="pt-6 space-y-5 font-mono text-xs lg:text-sm">
